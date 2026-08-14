@@ -1,0 +1,29 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define the period T (can be any positive constant)
+T_val = 1.0  
+t = np.linspace(0, T_val, 1000)
+
+# Filter out points where tan(x) approaches 0 to avoid DivisionByZero warnings
+t = t[(t != 0) & (t != T_val/2) & (t != T_val)]
+
+# Calculate condition number: | (2*pi*t/T) / tan(2*pi*t/T) |
+K = np.abs((2 * np.pi * t / T_val) / np.tan(2 * np.pi * t / T_val))
+
+t_plot = np.insert(t, 0, 0)
+K_plot = np.insert(K, 0, 1)
+
+plt.figure(figsize=(8, 5))
+plt.plot(t_plot, K_plot, color='blue', label='Condition Number K(t)')
+plt.axvline(x=T_val/2, color='red', linestyle='--', label='Asymptote (t = T/2)')
+plt.axvline(x=T_val, color='red', linestyle='--', label='Asymptote (t = T)')
+
+plt.ylim(0, 15)  # Cap y-axis to visualize the asymptotes clearly
+plt.xlim(0, T_val)
+plt.xlabel('Time (t)')
+plt.ylabel('Condition Number K(t)')
+plt.title('Condition Number of y(t) = sin(2πt/T)')
+plt.legend()
+plt.grid(True)
+plt.show()
